@@ -1,4 +1,5 @@
 import styles from "./Home.module.css";
+import Image from 'next/image';
 
 export default async function Home() {
   return (
@@ -27,6 +28,16 @@ export default async function Home() {
           account and start exploring the countless opportunities to support
           your community and create a better world for everyone.
         </p>
+              < p >
+        <Image
+            className= { styles.qrImage }
+            src = "/fn_qr.png"
+            alt = "Fund Neighbors QR"
+    width = { 150}
+    height = { 150}
+    priority = { true}
+        />
+              </p>
       </div>
     </div>
   );

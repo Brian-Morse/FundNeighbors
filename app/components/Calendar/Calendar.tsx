@@ -11,6 +11,7 @@ import {
   Event,
   getEvent,
 } from "../../lib/list_selection";
+import { subscribe } from "diagnostics_channel";
 
 // Converting time
 function formatTime(time24: string): string {
@@ -125,7 +126,7 @@ const Calendar = () => {
       <div className={styles.calendarSelection}>
         <iframe src={calendarUrl} className={styles.calendar}></iframe>
         <form className={styles.form}>
-          <p>Select which events you would like to see:</p>
+          <p>Select which events you would like to see: <br/>(Subscribe to calendars to keep up to date)</p>
           <label>
             <p>Community</p>
             <select
