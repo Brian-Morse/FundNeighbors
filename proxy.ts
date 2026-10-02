@@ -1,11 +1,25 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { getSession } from "./app/lib/auth";
+import { jwtVerify } from "jose";
 
-// This function can be marked `async` if using `await` inside
-export async function middleware(request: NextRequest) {
-  const session = await getSession();
-  if (!session) {
+// Safe, lightweight JWT verification that does NOT touch the database client
+const key = new TextEncoder().encode(process.env.AUTH_KEY);
+
+async function isSessionValid(token: string | undefined): Promise<boolean> {
+  if (!token) return false;
+  try {
+    await jwtVerify(token, key, { algorithms: ["HS256"] });
+    return true; // The signature is valid, meaning the user is authenticated
+  } catch (e) {
+    return false; // Token is expired or tampered with
+  }
+}
+
+export async function proxy(request: NextRequest) {
+  const sessionToken = request.cookies.get("session")?.value;
+  const isValid = await isSessionValid(sessionToken);
+
+  if (!isValid) {
     const redirectResponse = NextResponse.redirect(
       new URL("/login", request.url)
     );
@@ -29,7 +43,6 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-// See "Matching Paths" below to learn more
 export const config = {
   matcher: [
     "/addevent/:path*",
