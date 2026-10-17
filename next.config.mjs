@@ -5,6 +5,10 @@ const nextConfig = {
 
   // 2. Keeps alignment with your standalone custom server.js architecture
   output: 'standalone', 
+
+  experimental: {
+    cpus: 1, // Restricts build workers to a single process thread
+  }
 };
 
 export default nextConfig;

@@ -6,7 +6,7 @@ import { resetPassword } from "@/app/lib/forgot";
 export default function ForgotPasswordID({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
   const [error, setError] = useState("");
 
@@ -15,6 +15,7 @@ export default function ForgotPasswordID({
       <form
         className={styles.container}
         action={async (formData: FormData) => {
+          const resolvedParams = await params;
           const password = formData.get("password") as string;
           const confirmPassword = formData.get("confirmPassword") as string;
 
@@ -23,7 +24,7 @@ export default function ForgotPasswordID({
             return;
           }
 
-          const success = await resetPassword(params.id, password);
+          const success = await resetPassword(resolvedParams.id, password);
           if (!success) {
             setError("Failed to update password.");
             return;

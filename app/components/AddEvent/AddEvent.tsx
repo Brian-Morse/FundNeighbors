@@ -99,7 +99,7 @@ const AddEvent = () => {
         <select
           id="community"
           name="community"
-          className={styles.inputBox}
+          className={styles.selectBox}
           value={community}
           onChange={(e) => setCommunity(e.target.value)}
           required
@@ -117,7 +117,7 @@ const AddEvent = () => {
         <select
           id="organization"
           name="organization"
-          className={styles.inputBox}
+          className={styles.selectBox}
           value={organization}
           onChange={(e) => setOrganization(e.target.value)}
           required
@@ -142,7 +142,7 @@ const AddEvent = () => {
         <select
           id="group"
           name="group"
-          className={styles.inputBox}
+          className={styles.selectBox}
           value={group}
           onChange={(e) => setGroup(e.target.value)}
           required
@@ -163,7 +163,7 @@ const AddEvent = () => {
         <select
           id="location"
           name="location"
-          className={styles.inputBox}
+          className={styles.selectBox}
           value={location}
           onChange={(e) => setLocation(e.target.value)}
           required

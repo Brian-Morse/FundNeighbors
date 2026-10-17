@@ -3,7 +3,8 @@ import EditEvent from "../../components/EditEvent/EditEvent";
 export default async function EditEventPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  return <EditEvent event_id={Number(params.id)} />;
+  const resolvedParams = await params;
+  return <EditEvent event_id={Number(resolvedParams .id)} />;
 }
