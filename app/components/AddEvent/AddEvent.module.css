@@ -9,7 +9,6 @@
 .form {
   display: inline-flex;
   flex-direction: column;
-  /* align-items: center; */
   background-color: #fff;
   padding: 20px;
   border-radius: 10px;
@@ -23,27 +22,12 @@
 }
 
 .selectBox {
+    flex-shrink: 0;
     margin-bottom: 10px;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 16px;
-    box-sizing: border-box; /* Ensures padding stays inside the box calculations */
-    /* FIXES FOR SELECT BOX CROPPING: */
-    -webkit-appearance: none; /* 1. Removes iOS Safari default styling overrides */
-    -moz-appearance: none; /* 2. Removes Firefox default styling overrides */
-    appearance: none; /* 3. Removes standard browser default overrides */
-
-    line-height: normal; /* 4. Keeps the font container bound balanced */
-    background-color: #fff; /* 5. Restores background color (safari may turn it grey) */
-
-    /* Extra right padding so text doesn't clash with your custom arrow */
-    padding-right: 30px;
-    /* Adds a clean, universal down-arrow icon */
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 1em;
 }
 
 .inputBox {
@@ -52,9 +36,6 @@
     border: 1px solid #ccc;
     border-radius: 5px;
     font-size: 16px;
-    line-height: normal;
-    height: auto;
-    box-sizing: border-box;
 }
 
 .inputBox:focus {
