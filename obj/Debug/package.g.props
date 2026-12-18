@@ -11,7 +11,7 @@
     <PackageJsonScriptsLint Condition="$(PackageJsonScriptsLint) == ''">next lint</PackageJsonScriptsLint>
     <PackageJsonDependenciesJose Condition="$(PackageJsonDependenciesJose) == ''">^5.6.3</PackageJsonDependenciesJose>
     <PackageJsonDependenciesMysql2 Condition="$(PackageJsonDependenciesMysql2) == ''">^3.9.3</PackageJsonDependenciesMysql2>
-    <PackageJsonDependenciesNext Condition="$(PackageJsonDependenciesNext) == ''">^16.3.6</PackageJsonDependenciesNext>
+    <PackageJsonDependenciesNext Condition="$(PackageJsonDependenciesNext) == ''">^16.5.3</PackageJsonDependenciesNext>
     <PackageJsonDependenciesReact Condition="$(PackageJsonDependenciesReact) == ''">^18.3.1</PackageJsonDependenciesReact>
     <PackageJsonDependenciesReactDom Condition="$(PackageJsonDependenciesReactDom) == ''">^18.3.1</PackageJsonDependenciesReactDom>
     <PackageJsonDevdependenciesTypesNode Condition="$(PackageJsonDevdependenciesTypesNode) == ''">^20</PackageJsonDevdependenciesTypesNode>
